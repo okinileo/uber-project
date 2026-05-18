@@ -26,6 +26,10 @@ The project focuses not only on predictive performance, but also on understandin
 
 ---
 
+![Cross Dataset Validation](images/nyc_distance_validation.png)
+
+---
+
 # Project Structure
 
 ```text
@@ -84,7 +88,7 @@ Executive Summary
 
 The cleaned fare distribution remains strongly right-skewed, with most rides concentrated in lower fare ranges.
 
-![Fare Distribution](images/fare_distribution.png)
+![Fare Distribution](images/fare_distrivution.png)
 
 ---
 
@@ -100,7 +104,15 @@ Trip distance is the dominant pricing signal across the entire analysis.
 
 Hourly pricing dynamics exist, although temporal effects remain secondary relative to spatial distance effects.
 
-![Temporal Dynamics](images/hourly_fare_dynamics.png)
+![Temporal Dynamics](images/hourly_fare_patterns.png)
+
+---
+
+## Weekday vs Weekend Dynamics
+
+Calendar effects exist, although they remain comparatively weaker than spatial pricing signals.
+
+![Weekday Weekend Dynamics](images/weekday_weekend_dynamics.png)
 
 ---
 
@@ -120,11 +132,27 @@ Tree-based models confirm that trip distance overwhelmingly dominates fare predi
 
 ---
 
+## NYC Temporal Validation
+
+The independent NYC Taxi dataset reproduces similar temporal pricing dynamics observed in the Uber dataset.
+
+![NYC Temporal Validation](images/nyc_temporal_validation.png)
+
+---
+
 ## Cross-Dataset Distance Validation
 
 The NYC Taxi dataset reproduces the same strong distance-driven pricing structure identified in the Kaggle Uber dataset.
 
 ![Cross Dataset Validation](images/nyc_distance_validation.png)
+
+---
+
+## NYC Weekday vs Weekend Validation
+
+The NYC Taxi dataset confirms that calendar effects exist, although they remain weaker than the underlying spatial pricing structure.
+
+![NYC Weekday Weekend Validation](images/nyc_weekday_weekend_validation.png)
 
 ---
 
@@ -214,4 +242,3 @@ project/
 Leonardo Bernardo
 
 Data Science & Data Analytics Portfolio Project
-
