@@ -1,121 +1,244 @@
-# Uber Fare Prediction using Spatiotemporal Modeling
+# Uber Fare Prediction and Spatial-Temporal Pricing Analysis
 
-This project builds an end-to-end machine learning pipeline to predict Uber ride fares using spatial and temporal features. Beyond prediction, the goal is to understand the main factors that drive pricing behavior and validate whether these patterns generalize to a real-world dataset.
+This project explores how spatial and temporal dynamics influence ride pricing behavior in New York City.
 
----
+Using both a Kaggle Uber fare dataset and a separate NYC Yellow Taxi dataset, the analysis combines predictive modeling with interpretable spatial-temporal reasoning to evaluate how trip distance, geographic structure, and temporal demand patterns shape fare variation.
 
-## Project Objectives
-
-- Predict ride fares using machine learning models  
-- Understand how spatial and temporal variables influence pricing  
-- Compare linear and nonlinear models  
-- Validate learned patterns using a separate NYC Taxi dataset  
+Rather than focusing only on predictive accuracy, the project emphasizes interpretability, feature reasoning, and cross-dataset validation to build a more transparent understanding of urban transportation pricing behavior.
 
 ---
 
-## Datasets
+# Executive Summary
 
-### Uber (Kaggle)
-Used as the primary dataset for training and modeling.
+This project investigates which factors explain and predict ride fares within a spatial-temporal context.
 
-Features include:
-- Pickup and dropoff coordinates  
-- Fare amount  
-- Passenger count  
-- Pickup datetime  
+The analysis combines machine learning modeling, exploratory spatial-temporal analysis, and external validation across independent transportation datasets to evaluate how ride pricing behaves in New York City.
 
-### NYC Yellow Taxi (Validation only)
-Used exclusively for pattern validation, not model training.
+The project focuses not only on predictive performance, but also on understanding which operational signals consistently explain fare variation across different ride-service environments.
 
----
+### Main Findings
 
-## Data Processing
-
-The data pipeline includes:
-
-- Removal of missing and invalid values  
-- Filtering unrealistic fares and coordinates  
-- Geographic filtering for NYC region  
-- Outlier removal (99.5th percentile)  
-- Feature engineering for spatial and temporal signals  
+- Trip distance is overwhelmingly the strongest pricing signal across both datasets.
+- Geographic coordinates contribute additional predictive information beyond pure distance alone.
+- Temporal pricing dynamics exist, although hourly and calendar effects remain comparatively weaker than spatial distance effects.
+- XGBoost achieved the strongest predictive performance among all evaluated models.
+- Cross-dataset validation confirms that the notebook’s core pricing conclusions generalize beyond the original Kaggle training source.
 
 ---
 
-## Feature Engineering
-
-### Temporal Features
-- Hour of day  
-- Day of week  
-- Weekend indicator  
-- Rush hour indicator  
-
-### Spatial Features
-- Trip distance (Haversine formula)  
-- Pickup and dropoff coordinates  
-
-### Interaction Features
-- Distance × rush hour  
-- Distance × weekend  
+![Cross Dataset Validation](images/nyc_distance_validation.png)
 
 ---
 
-## Models
+# Project Structure
 
-Three models were evaluated:
+```text
+Executive Summary
 
-- Linear Regression (baseline)  
-- Random Forest Regressor  
-- XGBoost Regressor  
+1. Business Understanding
+   - Core Business Questions
 
-The dataset was split into training and test sets using a reproducible sample for computational efficiency.
+2. Environment Setup
 
----
+3. Data Preparation
+   - Data Loading
+   - Data Overview
+   - Data Cleaning
 
-## Evaluation
+4. Exploratory Data Analysis (EDA)
+   - Fare Distribution
+   - Distance and Fare Relationship
+   - Temporal Fare Dynamics
 
-Performance was measured using:
+5. Feature Engineering
 
-- MAE (Mean Absolute Error)  
-- RMSE (Root Mean Squared Error)  
+6. Modeling
 
-### Best Model Performance
-- XGBoost achieved the lowest MAE (~$1.96)  
-- Improvement of ~$0.22 over Linear Regression baseline  
+7. Model Evaluation
 
----
+8. Model Interpretation
 
-## Key Insights
+9. Cross-Dataset Validation
+   - Distance Validation
+   - Temporal Validation
+   - Weekday vs Weekend Validation
+   - Cross-Dataset Pattern Comparison
 
-- Trip distance is the strongest predictor of fare  
-- Temporal factors (hour, weekend, rush hour) have secondary influence  
-- Nonlinear models outperform linear regression, but gains are moderate  
-- Patterns remain consistent across Uber and NYC Taxi datasets  
-
----
-
-## Cross-Dataset Validation
-
-To test generalization, patterns were compared with NYC Taxi data:
-
-- Strong consistency in fare–distance relationship  
-- Temporal effects exist but are less stable across datasets  
-- Reinforces that spatial structure is the main pricing driver  
+10. Strategic Insights and Project Conclusions
+```
 
 ---
 
-## Conclusion
+# Technologies Used
 
-This project demonstrates that Uber fare prediction is primarily driven by spatial distance, with temporal variables providing secondary adjustments. While advanced models improve accuracy slightly, the most important value lies in understanding the underlying pricing structure.
-
----
-
-## Tech Stack
-
-- Python  
-- Pandas / NumPy  
-- Scikit-learn  
-- XGBoost  
-- Seaborn / Matplotlib  
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- XGBoost
+- Jupyter Notebook
 
 ---
 
+# Key Visualizations
+
+## Fare Distribution
+
+The cleaned fare distribution remains strongly right-skewed, with most rides concentrated in lower fare ranges.
+
+![Fare Distribution](images/fare_distrivution.png)
+
+---
+
+## Distance vs Fare Relationship
+
+Trip distance is the dominant pricing signal across the entire analysis.
+
+![Distance Relationship](images/fare_distance_relationship.png)
+
+---
+
+## Temporal Fare Dynamics
+
+Hourly pricing dynamics exist, although temporal effects remain secondary relative to spatial distance effects.
+
+![Temporal Dynamics](images/hourly_fare_patterns.png)
+
+---
+
+## Weekday vs Weekend Dynamics
+
+Calendar effects exist, although they remain comparatively weaker than spatial pricing signals.
+
+![Weekday Weekend Dynamics](images/weekday_weekend_dynamics.png)
+
+---
+
+## Model Performance Comparison
+
+XGBoost achieved the lowest prediction error among all evaluated models.
+
+![Model Comparison](images/model_comparison.png)
+
+---
+
+## Feature Importance
+
+Tree-based models confirm that trip distance overwhelmingly dominates fare prediction behavior.
+
+![Feature Importance](images/feature_importance.png)
+
+---
+
+## NYC Temporal Validation
+
+The independent NYC Taxi dataset reproduces similar temporal pricing dynamics observed in the Uber dataset.
+
+![NYC Temporal Validation](images/nyc_temporal_validation.png)
+
+---
+
+## Cross-Dataset Distance Validation
+
+The NYC Taxi dataset reproduces the same strong distance-driven pricing structure identified in the Kaggle Uber dataset.
+
+![Cross Dataset Validation](images/nyc_distance_validation.png)
+
+---
+
+## NYC Weekday vs Weekend Validation
+
+The NYC Taxi dataset confirms that calendar effects exist, although they remain weaker than the underlying spatial pricing structure.
+
+![NYC Weekday Weekend Validation](images/nyc_weekday_weekend_validation.png)
+
+---
+
+# Modeling Overview
+
+The modeling stage compares three complementary approaches:
+
+| Model | Purpose |
+|---|---|
+| Linear Regression | Transparent baseline |
+| Random Forest | Nonlinear spatial-temporal interactions |
+| XGBoost | Gradient-boosted benchmark |
+
+### Evaluation Metrics
+
+- MAE (Mean Absolute Error)
+- RMSE (Root Mean Squared Error)
+
+### Final Results
+
+| Model | MAE | RMSE |
+|---|---|---|
+| XGBoost | 1.964 | 3.352 |
+| Random Forest | 1.989 | 3.390 |
+| Linear Regression | 2.188 | 3.691 |
+
+---
+
+# Cross-Dataset Validation
+
+One of the main goals of this project is to evaluate whether the pricing relationships identified in the Kaggle Uber dataset remain consistent within a separate real-world NYC Taxi dataset.
+
+The validation stage confirms that:
+
+- Distance remains the dominant pricing signal across both datasets.
+- Temporal pricing variation exists in both systems.
+- Spatial-temporal pricing behavior generalizes beyond the original training source.
+
+This external validation layer strengthens the robustness and interpretability of the analysis.
+
+---
+
+# Strategic Insights
+
+- Urban ride pricing appears fundamentally distance-driven rather than primarily demand-driven.
+- Geographic context influences pricing behavior beyond pure trip length alone.
+- Temporal effects provide useful contextual information but act mostly as secondary pricing modifiers.
+- The consistency between Uber and NYC Taxi datasets suggests that the observed pricing dynamics reflect broader urban transportation behavior rather than platform-specific artifacts.
+
+---
+
+# Limitations
+
+- The Kaggle dataset is a proxy for platform pricing rather than Uber’s production pricing engine.
+- No surge pricing, weather, traffic, or supply-demand balancing variables are available.
+- The NYC Taxi dataset uses taxi-zone identifiers rather than raw geographic coordinates.
+- The analysis focuses on explanatory modeling and interpretability rather than production-grade forecasting deployment.
+
+---
+
+# Future Improvements
+
+- Add weather and traffic data.
+- Explore geospatial clustering approaches.
+- Incorporate SHAP-based explainability.
+- Analyze residual behavior and prediction errors geographically.
+- Test additional spatial-temporal interaction features.
+
+---
+
+# Repository Structure
+
+```text
+project/
+│
+├── DATA/
+├── images/
+├── uber_fare_spatiotemporal_modeling.ipynb
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# Author
+
+Leonardo Bernardo
+
+Data Science & Data Analytics Portfolio Project
